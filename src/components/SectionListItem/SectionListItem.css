@@ -1,8 +1,8 @@
 .section-listitem {
-    margin-top: 1rem;
+    margin-top: var(--space-4);
 
     &:first-child {
-        margin-top: 2rem;
+        margin-top: var(--space-8);
     }
 }
 

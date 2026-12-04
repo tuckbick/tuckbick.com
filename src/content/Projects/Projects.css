@@ -1,13 +1,13 @@
 #projects .section-listitem {
-    margin-top: 3rem;
+    margin-top: var(--space-12);
 
     &:first-child {
-        margin-top: 2rem;
+        margin-top: var(--space-8);
     }
 }
 
 .project-links {
     display: flex;
-    gap: 1rem;
-    margin-top: 0.75rem;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
 }

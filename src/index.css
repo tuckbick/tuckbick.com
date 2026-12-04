@@ -30,13 +30,53 @@
   src: url('/fonts/zain-latin-400-italic.woff2') format('woff2');
 }
 
+/*
+ * Design tokens. Names match the tuckbick.com design system (tokens.json);
+ * change a value here and re-sync the design system.
+ * The 1024px breakpoint in media queries equals --content-width (CSS can't use var() there).
+ */
 :root {
-  --bg-color-transparency: 0.4;
+  /* Color */
   --white: rgb(240, 240, 240);
+  --black: rgb(0, 0, 0);
+  --green: rgb(29, 183, 101);
+  --orange: rgb(223, 119, 0);
+  --purple: rgb(114, 70, 181);
+  --bg-color-transparency: 0.4;
+  --green-wash: rgba(29, 183, 101, var(--bg-color-transparency));
+  --orange-wash: rgba(223, 119, 0, var(--bg-color-transparency));
+  --purple-wash: rgba(114, 70, 181, var(--bg-color-transparency));
+  --hover-tint: rgba(0, 0, 0, 0.15);
+  --active-tint: rgba(0, 0, 0, 0.25);
+  --overlay: rgba(0, 0, 0, 0.8);
+  --backdrop: rgba(0, 0, 0, 0.6);
+
+  /* Type */
+  --font-body: 'Nunito', sans-serif;
+  --font-display: 'Zain', serif;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-40: 10rem;
+
+  /* Radius and shadow */
+  --radius-sm: 0.25rem;
+  --radius: 5px;
+  --shadow-modal: 0px 0px 10px 5px rgba(0, 0, 0, 0.3);
+
+  /* Layout */
   --content-width: 1024px;
-  --nav-shift: 1rem;
+  --nav-shift: var(--space-4);
+  --thumbnail-width: 128px;
+  --modal-max-width: 640px;
   --focus-outline: 1px dotted var(--white);
-  --border-radius: 5px;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -55,13 +95,13 @@ html {
 
 html,
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: var(--font-body);
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius);
 
   &:focus {
     outline: var(--focus-outline);
@@ -75,13 +115,13 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Zain', serif;
+  font-family: var(--font-display);
   line-height: 1.25;
 }
 
 p {
   line-height: 1.6;
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
 
   &:first-child {
     margin: 0;

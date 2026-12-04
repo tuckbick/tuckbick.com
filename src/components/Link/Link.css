@@ -1,7 +1,7 @@
 .link {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--space-3);
     text-decoration: none;
     font-weight: 600;
 
@@ -10,6 +10,6 @@
     }
 
     &.link--inline {
-        gap: 0.5rem;
+        gap: var(--space-2);
     }
 }

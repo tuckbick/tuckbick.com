@@ -6,15 +6,16 @@
     margin: auto;
     padding: var(--modal-padding);
     border: none;
-    max-width: 640px;
-    background: rgba(0, 0, 0, 0.8);
+    max-width: var(--modal-max-width);
+    background: var(--overlay);
     backdrop-filter: blur(10px);
     color: var(--white);
-    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.3);
-    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-modal);
+    border-radius: var(--radius);
 
     &::backdrop {
-        background: rgba(0, 0, 0, 0.6);
+        /* Older browsers don't pass custom properties to ::backdrop: keep the fallback in step with --backdrop. */
+        background: var(--backdrop, rgba(0, 0, 0, 0.6));
     }
 
     button {
@@ -24,7 +25,7 @@
         height: var(--close-btn-size);
         width: var(--close-btn-size);
         padding: calc(var(--content-padding) / 2);
-        background: rgba(0, 0, 0, 0.8);
+        background: var(--overlay);
     }
 
     img {
