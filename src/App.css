@@ -1,15 +1,15 @@
 body {
   background: repeating-linear-gradient(45deg,
-      rgba(29, 183, 101, var(--bg-color-transparency)) 0%,
-      rgba(223, 119, 0, var(--bg-color-transparency)) 33%,
-      rgba(114, 70, 181, var(--bg-color-transparency)) 67%,
-      rgba(29, 183, 101, var(--bg-color-transparency)) 100%), black;
+      var(--green-wash) 0%,
+      var(--orange-wash) 33%,
+      var(--purple-wash) 67%,
+      var(--green-wash) 100%), var(--black);
   color: var(--white);
-  padding: 0 2rem 10rem;
+  padding: 0 var(--space-8) var(--space-40);
 
   @media (max-width: 1024px) {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
   }
 }
 
@@ -24,12 +24,12 @@ section {
 .subtitle {
   font-size: 0.9rem;
   text-transform: uppercase;
-  margin-top: 0.25rem;
+  margin-top: var(--space-1);
 }
 
 .del {
-  padding-right: 0.25rem;
-  padding-left: 0.25rem;
+  padding-right: var(--space-1);
+  padding-left: var(--space-1);
 }
 
 .focusable {
@@ -42,13 +42,13 @@ section {
   &:hover,
   &:focus {
     outline-color: var(--white);
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--hover-tint);
     transition-duration: 0.15s;
   }
 
   &:active {
     outline-style: solid;
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--active-tint);
     transform: scale(0.97);
     transition-duration: 0s;
   }

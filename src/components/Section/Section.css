@@ -1,13 +1,13 @@
 .section {
-    margin-top: 4rem;
+    margin-top: var(--space-16);
 }
 
 .section-title {
     display: inline-block;
     border-bottom: 1px dotted var(--white);
-    padding-right: 2rem;
+    padding-right: var(--space-8);
 }
 
 .section-inner {
-    margin-top: 2rem;
+    margin-top: var(--space-8);
 }

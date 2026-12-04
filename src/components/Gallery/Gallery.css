@@ -1,14 +1,14 @@
 .gallery {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.75rem;
-    padding: 0.25rem 0;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    padding: var(--space-1) 0;
 }
 
 .gallery-thumbnail {
     display: flex;
-    border-radius: var(--border-radius);
+    border-radius: var(--radius);
     cursor: pointer;
 
     picture {
@@ -18,9 +18,9 @@
     img {
         display: block;
         object-fit: cover;
-        width: 128px;
+        width: var(--thumbnail-width);
         height: auto;
-        border-radius: var(--border-radius);
+        border-radius: var(--radius);
     }
 }
 

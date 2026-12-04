@@ -26,6 +26,7 @@ src/
   main.tsx            client entry (hydrates prerendered markup)
   entry-server.tsx    server render entry used by prerender.js
   App.tsx             top-level layout
+  index.css           fonts, global styles, and the design tokens (CSS custom properties in :root)
   content/            page sections: Header, Intro, Projects, Work, Contact
   components/         shared UI components (Section, Gallery, Modal, Icon, ...)
   seo/                generators for index.md, llms.txt, and sitemap.xml
