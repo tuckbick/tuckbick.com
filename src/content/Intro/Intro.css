@@ -1,7 +1,22 @@
 .intro {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
     margin: var(--space-6) auto 0;
 
     p {
         font-size: 1.1rem;
+    }
+}
+
+/* Wide screens only (hiddenMedia in Intro.tsx); narrower screens show it in the header. */
+.intro-headshot img {
+    width: var(--headshot-width);
+    height: var(--headshot-width);
+}
+
+@media (max-width: 1024px) {
+    .intro-headshot {
+        display: none;
     }
 }

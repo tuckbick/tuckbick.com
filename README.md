@@ -28,7 +28,7 @@ src/
   App.tsx             top-level layout
   index.css           fonts, global styles, and the design tokens (CSS custom properties in :root)
   content/            page sections: Header, Intro, Projects, Work, Contact
-  components/         shared UI components (Section, Gallery, Modal, Icon, ...)
+  components/         shared UI components (Section, Gallery, Modal, Icon, Headshot, ...)
   seo/                generators for index.md, llms.txt, and sitemap.xml
   util/               date and duration formatting
 public/               static assets (project images, self-hosted fonts, privacy.html served at /privacy (for the owner's Google OAuth client, not this site), robots.txt, _headers)
@@ -44,7 +44,7 @@ docs/
 
 Section content lives in data files, separate from the components:
 
-- `src/content/Intro/data.ts`: intro summary paragraphs
+- `src/content/Intro/data.ts`: intro summary paragraphs and the headshot (generated from `public/images/tucker.jpg` by `node scripts/make-headshot.mjs`)
 - `src/content/Projects/data.ts`: projects, links, descriptions, and gallery images (stored in `public/images/projects/<name>/`)
 - `src/content/Work/data.ts`: work history
 - `src/content/Contact/data.ts`: contact links

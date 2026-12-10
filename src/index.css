@@ -34,6 +34,8 @@
  * Design tokens. Names match the tuckbick.com design system (tokens.json);
  * change a value here and re-sync the design system.
  * The 1024px breakpoint in media queries equals --content-width (CSS can't use var() there).
+ * Media sizes (images, avatars) come from the golden-ratio size scale (--size-*), so the
+ * site only uses a fixed set of sizes: each step is the previous one times --phi.
  */
 :root {
   /* Color */
@@ -71,10 +73,18 @@
   --radius: 5px;
   --shadow-modal: 0px 0px 10px 5px rgba(0, 0, 0, 0.3);
 
+  /* Size scale (golden ratio, rounded to whole pixels) */
+  --phi: 1.618;
+  --size-2: 128px;
+  --size-1: round(calc(var(--size-2) / var(--phi)), 1px); /* 79px */
+  --size-3: round(calc(var(--size-2) * var(--phi)), 1px); /* 207px */
+  --size-4: round(calc(var(--size-3) * var(--phi)), 1px); /* 335px */
+
   /* Layout */
   --content-width: 1024px;
   --nav-shift: var(--space-4);
-  --thumbnail-width: 128px;
+  --thumbnail-width: var(--size-2);
+  --headshot-width: var(--size-3);
   --modal-max-width: 640px;
   --focus-outline: 1px dotted var(--white);
 

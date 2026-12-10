@@ -10,8 +10,27 @@
     text-align: center;
   }
 
-  h1 {
+  .header-name {
     padding-bottom: var(--space-4);
+
+    @media (max-width: 1024px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+  }
+
+  /* Narrow screens only (hiddenMedia in Header.tsx): one size step below the intro's 128px. */
+  .header-headshot img {
+    width: var(--size-1);
+    height: var(--size-1);
+  }
+
+  @media (min-width: 1025px) {
+    .header-headshot {
+      display: none;
+    }
   }
 
   ul,

@@ -12,6 +12,8 @@ export default function generateMarkdown(): string {
     const lines: string[] = [
         '# Tucker Bickler',
         '',
+        `![${intro.headshot.alt}](${SITE_URL}/${intro.headshot.src})`,
+        '',
         ...intro.summary.flatMap(paragraph => [paragraph, '']),
         '## Projects',
         '',
