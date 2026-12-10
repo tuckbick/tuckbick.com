@@ -106,6 +106,8 @@ How it runs: `@lhci/cli` 0.16.1, which bundles the same Lighthouse 13.6.0 as the
 | Image transfer (`resource-summary:image:size`) | ≤ 100 KiB | ~1,106 KiB | 74.2 KiB (8 thumbnails) | About 35% over the current build. The baseline is far looser because it came before the 256px WebP thumbnails |
 | Total transfer (`resource-summary:total:size`) | ≤ 300 KiB | 1,272 KiB | 235.6 KiB (15 requests) | About 27% over the current build. The baseline also included Google Fonts, which have since been self-hosted |
 
+**2026-12-10, headshot added to the intro (#9):** local median of 3 after the change: performance 0.99, LCP about 1,710 ms, CLS 0, TBT about 55 ms, images 79.3 KiB (9 requests), total 241.8 KiB (16 requests). On the emulated phone the headshot shows at 79px (`--size-1`) next to the name in the header and loads the 207px WebP (about 5 KiB); the hidden desktop copy downloads nothing. The LCP element is still text (a `<p>`), and LCP is within run-to-run noise of the baseline. On desktop the 207px headshot beside the intro text is the LCP element, so it has `fetchpriority="high"`. It loads with `fetchpriority="high"`. All budgets still pass, so none changed.
+
 Byte budgets were set from the current build (about +25%, rounded up), not from the baseline, so the font and image work can't silently regress. Timing budgets use the Core Web Vitals "good" limits, which sit above both the baseline and the current build.
 
 Verified on 2026-11-25: adding about 60 KiB of incompressible data to the JS bundle failed `resource-summary:script:size` (120,759 bytes found), and replacing one thumbnail with a 1.8 MB WebP failed the image and total budgets. Both exited with status 1.
